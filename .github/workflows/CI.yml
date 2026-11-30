@@ -108,7 +108,7 @@ jobs:
           echo "LAST_VERSION=$(git tag --sort=-taggerdate | sed -n 2p)" >> "$GITHUB_ENV"
       - uses: julia-actions/setup-julia@latest
       - name: Download any artifacts from test steps
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: benchmarks
           pattern: '*-timings'
