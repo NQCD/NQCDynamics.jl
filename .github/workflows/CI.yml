@@ -22,7 +22,7 @@ jobs:
     steps:
       - id: workspace
         run: echo $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-tags: true
           fetch-depth: 0
@@ -94,7 +94,7 @@ jobs:
       previous_release_version: ${{ steps.save_tag.last_version }}
     steps:
       # Now we're in /home/runner/NQCDynamics.jl/NQCDynamics.jl
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-tags: true
           fetch-depth: 0
