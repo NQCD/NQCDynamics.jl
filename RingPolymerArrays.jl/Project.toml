@@ -1,13 +1,15 @@
 name = "RingPolymerArrays"
 uuid = "81cd853e-d334-476c-b156-f95acc8a32dc"
+version = "1.0.2"
 authors = ["James Gardner <james.gardner1421@gmail.com> and contributors"]
-version = "1.0.1"
 
 [deps]
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 OrderedCollections = "bac558e1-5e72-5ebc-8fee-abe8a469f55d"
 
 [compat]
+KernelAbstractions = "0.10"
 OrderedCollections = "1"
 julia = "1"
 
