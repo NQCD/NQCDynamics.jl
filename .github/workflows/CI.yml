@@ -63,7 +63,7 @@ jobs:
         with:
           project: ${{ matrix.package }}
       - uses: julia-actions/julia-runtest@v1
-        continue-on-error: true
+        #continue-on-error: true
         env:
           BENCHMARK_OUTPUT_DIR: /home/runner/NQCDynamics.jl/${{ matrix.package }}/benchmarks
           JULIA_PYTHONCALL_EXE: ${{ steps.install-python.outputs.python }}
