@@ -7,6 +7,7 @@
 
 ### NQCModels.jl
 - Added experimental Metal.jl and CUDA.jl support for a number of models. 
+- ![BREAKING][badge-breaking] Renamed `WideBandBath.model` to `WideBandBath.impurity_model` for better clarity.  
 - ![bugfix][badge-bugfix] `ClassicalModel`s are now consistently multi-particle capable: `potential(model, R)` always returns a scalar summed over every atom (column of `R`), and `derivative`/`derivative!` always return/fill a `dimensions * atoms` array of scalars, with a generic default provided for models that treat every atom independently.
 - ![bugfix][badge-bugfix] `QuantumModel`s are now consistently multi-particle capable: `potential(model, R)` always returns a single `nstates * nstates` Hermitian matrix summed over every independent atom, and `derivative`/`derivative!` always return/fill a `dimensions * atoms` array of Hermitian matrices. A generic default `potential!` (mirroring the existing `derivative!` default) was added so 1-dof-per-atom models only need to implement a single-atom `potential!(model, V, r::Number)`.
 
@@ -32,6 +33,11 @@
 ### NQCBase v1.3.0
 - Moved `Adiabatic` and `Diabatic` label types here from NQCDistributions. 
 - Added support for ExtXYZ v0.4
+
+### RingPolymerArrays v1.0.2
+- Added `KernelAbstractions` support, but restricted `RingPolymerArray`s to CPU only for now. 
+
+---
 
 ## NQCModels.jl v1.1.0
 - `LuHertlMaurerModel` renamed to `AndersonHaldane`
