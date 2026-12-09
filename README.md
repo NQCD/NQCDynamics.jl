@@ -11,7 +11,7 @@
 
 | **Documentation**                                     | **Build Status**                                |  **License**                     |
 |:------------------------------------------------------|:----------------------------------------------- |:-------------------------------- |
-| [![][docs-img]][docs-url] [![][ddocs-img]][ddocs-url] | [![][ci-img]][ci-url] [![][ccov-img]][ccov-url] | [![][license-img]][license-url]  |
+| [![][docs-img]][docs-url] [![][ddocs-img]][ddocs-url] | [![][ci-img]][ci-url] [![][ccov-img]][ccov-url] [![NQCDynamics coverage](https://codecov.io/gh/NQCD/NQCDynamics.jl/branch/main/graph/badge.svg?flag=NQCDynamics.jl)][ccov-url] | [![][license-img]][license-url]  |
 
 [ddocs-img]: https://img.shields.io/badge/docs-dev-blue.svg
 [ddocs-url]: https://nqcd.github.io/NQCDynamics.jl/dev/
