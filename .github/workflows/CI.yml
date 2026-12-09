@@ -63,7 +63,7 @@ jobs:
         with:
           project: ${{ matrix.package }}
       - uses: julia-actions/julia-runtest@v1
-        #continue-on-error: true
+        id: tests
         env:
           BENCHMARK_OUTPUT_DIR: /home/runner/NQCDynamics.jl/${{ matrix.package }}/benchmarks
           JULIA_PYTHONCALL_EXE: ${{ steps.install-python.outputs.python }}
@@ -71,12 +71,17 @@ jobs:
         with:
           project: ${{ matrix.package }}
       - uses: julia-actions/julia-processcoverage@v1
+        id: coverage
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
         with:
           directories: ${{ matrix.package }}/src
       - uses: codecov/codecov-action@v7
+        if: ${{ !cancelled() && steps.coverage.outcome == 'success' }}
         with:
           files: lcov.info
-          fail_ci_if_error: false
+          disable_search: true
+          flags: ${{ matrix.package }}
+          fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}
           verbose: true
       - name: 'Upload Artifact'
