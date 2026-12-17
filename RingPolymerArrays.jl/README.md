@@ -1,6 +1,7 @@
 # RingPolymerArrays
 
 [![CI](https://github.com/NQCD/RingPolymerArrays.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/NQCD/RingPolymerArrays.jl/actions/workflows/CI.yml)
+[![RingPolymerArrays coverage](https://codecov.io/gh/NQCD/NQCDynamics.jl/branch/main/graph/badge.svg?flag=RingPolymerArrays.jl)](https://codecov.io/gh/NQCD/NQCDynamics.jl)
 
 RingPolymerArrays.jl provides the `RingPolymerArray{T}`, an `AbstractArray{T,3}`, useful for representing ring polymer systems using the imaginary-time path integral formalism.
 

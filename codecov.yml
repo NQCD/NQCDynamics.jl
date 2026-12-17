@@ -3,27 +3,27 @@ comment:
 
 component_management:
   individual_components:
-    - NQCDynamics
+    - component_id: NQCDynamics
       name: NQCDynamics
       paths:
         - NQCDynamics.jl/**
-    - NQCBase
+    - component_id: NQCBase
       name: NQCBase
       paths:
         - NQCBase.jl/**
-    - NQCCalculators
+    - component_id: NQCCalculators
       name: NQCCalculators
       paths:
         - NQCCalculators.jl/**
-    - NQCDistributions
+    - component_id: NQCDistributions
       name: NQCDistributions
       paths:
         - NQCDistributions.jl/**
-    - NQCModels
+    - component_id: NQCModels
       name: NQCModels
       paths:
         - NQCModels.jl/**
-    - RingPolymerArrays
+    - component_id: RingPolymerArrays
       name: RingPolymerArrays
       paths:
         - RingPolymerArrays.jl/**

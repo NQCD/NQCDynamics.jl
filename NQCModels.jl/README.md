@@ -1,6 +1,7 @@
 # NQCModels.jl
 
 [![CI](https://github.com/NQCD/NQCModels.jl/actions/workflows/CI.yml/badge.svg)](https://github.com/NQCD/NQCModels.jl/actions/workflows/CI.yml)
+[![NQCModels coverage](https://codecov.io/gh/NQCD/NQCDynamics.jl/branch/main/graph/badge.svg?flag=NQCModels.jl)](https://codecov.io/gh/NQCD/NQCDynamics.jl)
 [![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://nqcd.github.io/NQCDynamics.jl/dev/NQCModels/overview/)
 
 This package provides an interface for defining models for nonadiabatic dynamics.
