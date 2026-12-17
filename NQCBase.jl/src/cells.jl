@@ -14,6 +14,12 @@ export check_atoms_in_cell
 
 const periodic_distance = PeriodicEuclidean([1, 1, 1])
 
+function similar_zero(matrix_prototype::AbstractArray, dims...)::AbstractArray
+    out_array = similar(matrix_prototype, dims...)
+    out_array .= zero(eltype(matrix_prototype))
+    return out_array
+end
+
 abstract type AbstractCell end
 
 struct InfiniteCell <: AbstractCell end
@@ -31,10 +37,11 @@ struct PeriodicCell{M<:AbstractMatrix, V<:AbstractVector, VB<:AbstractVector{Boo
     tmp_vector2::V
     tmp_bools::VB
     function PeriodicCell(vectors::AbstractMatrix, periodicity::AbstractVector{Bool})
-        tmp = similar(vectors[:,1])
+        tmp = similar_zero(vectors[:,1])
+        tmp .= 0
         new{typeof(vectors), typeof(tmp), typeof(periodicity)}(
             vectors, inv(vectors), periodicity,
-            similar(tmp), similar(tmp), similar(tmp, Bool))
+            similar_zero(tmp), similar_zero(tmp), similar_zero(tmp, Bool))
     end
 end
 
@@ -96,10 +103,10 @@ True if all atoms are inside the cell, false otherwise.
 function check_atoms_in_cell(cell::PeriodicCell, R::AbstractMatrix)::Bool
     backend = get_backend(R)
     n_atoms = size(R, 2)
-    
+
     # Create an array to store results for each atom
     atom_outside = KernelAbstractions.zeros(backend, Bool, n_atoms)
-    
+
     check_atoms_in_cell_kernel(backend)(cell.tmp_vector1, cell.inverse, R, atom_outside; ndrange=n_atoms)
     KernelAbstractions.synchronize(backend)
     return !any(atom_outside)
@@ -107,12 +114,12 @@ end
 
 @kernel function check_atoms_in_cell_kernel(tmp_vector1, inverse, R, atom_outside)
     J = @index(Global)
-    
+
     # Manual matrix-vector multiplication (3x3)
     @inbounds for i in 1:3
         tmp_vector1[i] = inverse[i, 1] * R[1, J] + inverse[i, 2] * R[2, J] + inverse[i, 3] * R[3, J]
     end
-    
+
     # Check if any coordinate is outside [0, 1]
     outside = false
     for i in 1:3
@@ -121,7 +128,7 @@ end
             break
         end
     end
-    
+
     atom_outside[J] = outside
 end
 
