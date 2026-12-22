@@ -17,15 +17,15 @@ ensemble_fssh = run_dynamics(fssh, (0.0, 20.0), distribution;
 output = TimeCorrelationFunctions.PopulationCorrelationFunction(ehrenfest, Diabatic())
 ensemble_ehrenfest = run_dynamics(ehrenfest, (0.0, 20.0), distribution;
     saveat=saveat, trajectories=100, output, reduction=MeanReduction(), dt=0.1)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr36"><span class="sgr1">[ Info: </span></span>Sampling randomly from provided distribution.
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Pre-compiled dynamics in 4.784042218 seconds.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Pre-compiled dynamics in 5.846843062 seconds.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Performing 100 trajectories.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Sampling randomly from provided distribution.
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Finished after 6.393341649 seconds.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Finished after 7.097152358 seconds.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Sampling randomly from provided distribution.
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Pre-compiled dynamics in 2.988174668 seconds.
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Pre-compiled dynamics in 3.648665046 seconds.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Performing 100 trajectories.
 <span class="sgr36"><span class="sgr1">[ Info: </span></span>Sampling randomly from provided distribution.
-<span class="sgr36"><span class="sgr1">[ Info: </span></span>Finished after 6.878813986 seconds.</code></pre><p>Here, we can see the population difference between the two states.</p><pre><code class="language-julia hljs">using Plots
+<span class="sgr36"><span class="sgr1">[ Info: </span></span>Finished after 7.125986254 seconds.</code></pre><p>Here, we can see the population difference between the two states.</p><pre><code class="language-julia hljs">using Plots
 plot(saveat, [p[1,1] - p[1,2] for p in ensemble_fssh[:PopulationCorrelationFunction]], label=&quot;FSSH&quot;)
 plot!(saveat, [p[1,1] - p[1,2] for p in ensemble_ehrenfest[:PopulationCorrelationFunction]], label=&quot;Ehrenfest&quot;)
 xlabel!(&quot;Time /a.u.&quot;)
