@@ -12,7 +12,7 @@ rp = RingPolymers.RingPolymerParameters{Float64}(10, 1.0, 10)
 
 @test sort(eigvals(rp.springs)) ≈ sort(rp.normal_mode_springs)
 
-atoms = Atoms{Float64}(vcat(fill(:H, 10), :O))
+atoms = Atoms(vcat(fill(:H, 10), :O))
 model = NQCModels.Free(3)
 sim = RingPolymerSimulation{Classical}(atoms, model, 10)
 @test sim.beads.quantum_atoms == collect(1:11)

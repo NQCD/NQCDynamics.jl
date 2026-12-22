@@ -2,6 +2,7 @@ module RingPolymerArrays
 
 using LinearAlgebra: normalize!, mul!
 using OrderedCollections: OrderedDict
+import KernelAbstractions
 
 include("ring_polymer_array.jl")
 export RingPolymerArray

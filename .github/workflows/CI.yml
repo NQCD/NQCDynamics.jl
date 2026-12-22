@@ -22,7 +22,7 @@ jobs:
     steps:
       - id: workspace
         run: echo $GITHUB_WORKSPACE
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-tags: true
           fetch-depth: 0
@@ -33,7 +33,7 @@ jobs:
           echo "last_version=$(git for-each-ref --sort=-taggerdate --format '%(tag)' refs/tags | sed -n 2p)" >> "$GITHUB_OUTPUT"
       - uses: julia-actions/setup-julia@latest
 
-      - uses: actions/cache@v3
+      - uses: actions/cache@v6
         env:
           cache-name: cache-artifacts
         with:
@@ -63,7 +63,7 @@ jobs:
         with:
           project: ${{ matrix.package }}
       - uses: julia-actions/julia-runtest@v1
-        continue-on-error: true
+        #continue-on-error: true
         env:
           BENCHMARK_OUTPUT_DIR: /home/runner/NQCDynamics.jl/${{ matrix.package }}/benchmarks
           JULIA_PYTHONCALL_EXE: ${{ steps.install-python.outputs.python }}
@@ -80,7 +80,7 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           verbose: true
       - name: 'Upload Artifact'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-timings-${{ matrix.package }}
           path: /home/runner/NQCDynamics.jl/${{ matrix.package }}/benchmarks/*.json
@@ -94,7 +94,7 @@ jobs:
       previous_release_version: ${{ steps.save_tag.last_version }}
     steps:
       # Now we're in /home/runner/NQCDynamics.jl/NQCDynamics.jl
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-tags: true
           fetch-depth: 0
@@ -108,7 +108,7 @@ jobs:
           echo "LAST_VERSION=$(git tag --sort=-taggerdate | sed -n 2p)" >> "$GITHUB_ENV"
       - uses: julia-actions/setup-julia@latest
       - name: Download any artifacts from test steps
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: benchmarks
           pattern: '*-timings'
@@ -157,7 +157,7 @@ jobs:
         env:
           GRAPHICS_PATH: benchmark-graphics
       - id: upload-artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           path: benchmark-graphics/*.png
           name: Benchmark version comparison

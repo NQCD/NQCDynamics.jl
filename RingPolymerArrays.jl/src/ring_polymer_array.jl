@@ -161,3 +161,5 @@ find_aac(x) = x
 find_aac(::Tuple{}) = nothing
 find_aac(a::RingPolymerArray, rest) = a
 find_aac(::Any, rest) = find_aac(rest)
+
+KernelAbstractions.get_backend(::RingPolymerArray) = KernelAbstractions.CPU

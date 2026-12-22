@@ -3,7 +3,7 @@ using NQCDynamics
 using LinearAlgebra
 
 @testset "Surface site classification" begin
-   test_cell = PeriodicCell(I(3) .* 3) # Unit length cell
+   test_cell = PeriodicCell(Matrix(I(3) .* 3)) # Unit length cell
    dummy_sites = Dict(
     :type_1 => [
         [0.0,0.0],
@@ -36,14 +36,14 @@ using LinearAlgebra
     PeriodicCell(I(2))
    )
    @test result_case2 == :type_2
-   # Case 3: 0.5,0 should map to :other if snap_to_site isn't particularly large. 
+   # Case 3: 0.5,0 should map to :other if snap_to_site isn't particularly large.
    result_case3 = Analysis.HighSymmetrySites.positions_to_category(
     testing_positions[3][:, 9],
     dummy_sites,
     PeriodicCell(I(2))
    )
    @test result_case3== :other
-   # Case 4: 0.25,0 should map to site type 1 if snap_to_site is set to 0.5. 
+   # Case 4: 0.25,0 should map to site type 1 if snap_to_site is set to 0.5.
    result_case4 = Analysis.HighSymmetrySites.positions_to_category(
     testing_positions[4][:, 9],
     dummy_sites,
@@ -51,7 +51,7 @@ using LinearAlgebra
     snap_to_site = 0.5,
    )
    @test result_case4 == :type_1
-   # Case 5: Analysing the full trajectory should give the correct results. 
+   # Case 5: Analysing the full trajectory should give the correct results.
    result_case5 = Analysis.HighSymmetrySites.classify_every_frame(
     [DynamicsVariables(Simulation(Atoms([:H for _ in 1:10]), Free(3); cell = test_cell), rand(3,10), i) for i in testing_positions],
     test_cell,
