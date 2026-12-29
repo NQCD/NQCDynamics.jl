@@ -3,15 +3,16 @@ using NQCDynamics
 using Test
 using OrdinaryDiffEq
 using HDF5
+using Dictionaries
 
 @testset "$reduction" for reduction in (MeanReduction(), SumReduction())
     prob = ODEProblem((u,p,t) -> 1.01u, [0.5], (0.0,1.0))
-    prob_func(prob, i, repeat) = remake(prob,u0=[rand()])
+    prob_func(prob, ctx) = remake(prob,u0=[rand()])
     output = Ensembles.EnsembleSaver((OutputFinal,), true)
     ensemble = EnsembleProblem(prob, prob_func=prob_func, output_func=output, reduction=reduction)
-    sol = solve(ensemble, Tsit5(), trajectories=1e3, batch_size=20, saveat=0.5)
+    sol = solve(ensemble, Tsit5(), trajectories=1000, batch_size=20, saveat=0.5)
     if reduction isa Ensembles.SumReduction
-        @test sol.u[:OutputFinal][1] / 1e3 ≈ 0.5 * exp(1.01) rtol=1e-1
+        @test sol.u[:OutputFinal][1] / 1000 ≈ 0.5 * exp(1.01) rtol=1e-1
     else
         @test sol.u[:OutputFinal][1] ≈ 0.5 * exp(1.01) rtol=1e-1
     end
@@ -46,7 +47,7 @@ end
     result = run_dynamics(sim, (0.0, 10.0), distribution; dt=1.0, reduction, output, trajectories=5)
     
     # Test that result is a Dictionary with output names as keys
-    @test result isa Dictionaries.Dictionary
+    @test result isa Dictionary
     @test haskey(result, :OutputPosition)
     @test haskey(result, :OutputVelocity)
     @test haskey(result, :OutputTotalEnergy)
