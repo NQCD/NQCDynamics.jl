@@ -12,7 +12,7 @@ OrdinaryDiffEqCore.isfsal(::BCBFull) = false
 
 OrdinaryDiffEqCore.get_fsalfirstlast(cache::BCBFullCache, u::Any) = (nothing, nothing)
 
-function OrdinaryDiffEqCore.alg_cache(::BCBFull,u,rate_prototype,::Type{uEltypeNoUnits},::Type{uBottomEltypeNoUnits},::Type{tTypeNoUnits},uprev,uprev2,f,t,dt,reltol,p,calck,::Val{true}) where {uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits}
+function OrdinaryDiffEqCore.alg_cache(::BCBFull,u,rate_prototype,::Type{uEltypeNoUnits},::Type{uBottomEltypeNoUnits},::Type{tTypeNoUnits},uprev,uprev2,f,t,dt,reltol,p,calck,::Val{true},verbose) where {uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits}
     tmp = zero(u)
     k = zero(DynamicsUtils.get_positions(rate_prototype))
     cayley = RingPolymers.cayley_propagator(p.beads, dt; half=false)

@@ -60,7 +60,7 @@ function step_O!(integrator_cache, integrator)
 
     backend = get_backend(dutmp)
     kernel_eigen = eigentransform_kernel(backend)
-    kernel_eigen(c1, c2, γ, dt, ndrange = 1:size(c1, 1))
+    kernel_eigen(c1, c2, γ, dt, ndrange = size(c1, 1))
     KernelAbstractions.synchronize(backend)
 
     # equivalent to: flatdutmp .= c*c1*c'dutmp[:] + c*c2*c'noise
@@ -84,7 +84,7 @@ function step_O!(friction::MDEFCache, integrator, v, r, t)
     RingPolymerArrays.transform_from_normal_modes!(r, p.beads.transformation)
     RingPolymerArrays.transform_from_normal_modes!(v, p.beads.transformation)
 
-    integrator.g(gtmp,r,p,t)
+    integrator.f.g(gtmp,r,p,t)
     Λ = gtmp
     σ = repeat(sqrt.(get_ring_polymer_temperature(p, t)) .* sqrtmass;inner=ndofs(p))
 

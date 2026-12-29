@@ -1,6 +1,6 @@
 using NQCDynamics
 using Test
-using OrdinaryDiffEq: solve, MagnusGL4, Tsit5
+using OrdinaryDiffEq: solve, Tsit5
 using LinearAlgebra: norm, diagind
 
 nstates = 10

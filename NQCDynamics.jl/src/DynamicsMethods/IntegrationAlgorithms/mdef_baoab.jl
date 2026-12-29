@@ -47,12 +47,12 @@ OrdinaryDiffEqCore.get_fsalfirstlast(cache::MDEF_BAOABCache, u::Any) = (nothing,
 """
     Insecting the inputs into a Cache structure.
 """
-function StochasticDiffEq.alg_cache(::MDEF_BAOAB,prob,u,ΔW,ΔZ,p,rate_prototype,noise_rate_prototype,jump_rate_prototype,uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits,uprev,f,t,dt,::Type{Val{false}})
+function StochasticDiffEq.alg_cache(::MDEF_BAOAB,prob,u,ΔW,ΔZ,p,rate_prototype,noise_rate_prototype,jump_rate_prototype,uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits,uprev,f,t,dt,::Type{Val{false}},verbose)
     k = zero(rate_prototype.x[1])
     MDEF_BAOABConstantCache(k, uEltypeNoUnits(1//2))
 end
 
-function StochasticDiffEq.alg_cache(::MDEF_BAOAB,prob,u,ΔW,ΔZ,p,rate_prototype,noise_rate_prototype,jump_rate_prototype,uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits,uprev,f,t,dt,::Type{Val{true}})
+function StochasticDiffEq.alg_cache(::MDEF_BAOAB,prob,u,ΔW,ΔZ,p,rate_prototype,noise_rate_prototype,jump_rate_prototype,uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits,uprev,f,t,dt,::Type{Val{true}},verbose)
     tmp = zero(u)
     dutmp = zero(u.x[1])
     utmp = zero(u.x[2])
@@ -134,7 +134,7 @@ end
     u2 = u1 + half*dt*du2
 
     # O
-    Λ = integrator.g(u2,p,t+dt*half) # friction tensor
+    Λ = integrator.f.g(u2,p,t+dt*half) # friction tensor
     # noise strength: σ = square root of (temperature / mass) for each atom
     σ = repeat(@. sqrt(get_temperature(p, t+dt*half) / p.atoms.masses);inner=ndofs(p))
     # eigen decomposition of Λ
@@ -172,7 +172,7 @@ end
 
     step_A!(utmp, u1, half*dt, dutmp)
 
-    integrator.g(gtmp,utmp,p,t+dt*half)
+    integrator.f.g(gtmp,utmp,p,t+dt*half)
     step_O!(integrator_cache, integrator)
 
     step_A!(u.x[2], utmp, half*dt, dutmp)

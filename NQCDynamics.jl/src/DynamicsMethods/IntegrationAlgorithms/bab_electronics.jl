@@ -25,7 +25,8 @@ function OrdinaryDiffEqCore.alg_cache(
     reltol,
     p,
     calck,
-    inplace::Val{true}
+    inplace::Val{true},
+    verbose
     ) where {uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits}
 
     tmp = zero(u)

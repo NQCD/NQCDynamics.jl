@@ -3,7 +3,7 @@ using Test
 using NQCDynamics
 using Unitful, UnitfulAtomic
 using Distributions: Normal
-using OrdinaryDiffEq: DynamicalODEProblem, DynamicalODEFunction
+using SciMLBase: DynamicalODEProblem, DynamicalODEFunction
 using DiffEqDevTools: DiffEqDevTools
 using RecursiveArrayTools: ArrayPartition
 

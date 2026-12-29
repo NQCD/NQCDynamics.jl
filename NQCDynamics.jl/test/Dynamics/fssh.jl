@@ -1,6 +1,7 @@
 using Test
 using NQCDynamics
 using OrdinaryDiffEq
+using OrdinaryDiffEqCore: get_proposed_dt
 using StaticArrays
 using Random: seed!
 using NQCDynamics: DynamicsMethods, DynamicsUtils

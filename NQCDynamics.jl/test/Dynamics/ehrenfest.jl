@@ -4,6 +4,7 @@ using NQCDynamics: DynamicsMethods
 using NQCCalculators
 using NQCDynamics.DynamicsMethods.EhrenfestMethods
 using OrdinaryDiffEq
+using OrdinaryDiffEqFeagin: Feagin12
 using Statistics: var
 using DataFrames, CSV
 using Interpolations
