@@ -39,3 +39,4 @@ RingPolymerArrays = {path = "../RingPolymerArrays.jl"}
 [compat]
 Documenter = "1"
 DocumenterCitations = "1"
+DiffEqBase = "7"
