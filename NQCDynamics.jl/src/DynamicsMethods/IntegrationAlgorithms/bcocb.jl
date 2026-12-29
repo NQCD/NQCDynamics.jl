@@ -21,7 +21,7 @@ OrdinaryDiffEqCore.isfsal(::BCOCB) = false
 
 OrdinaryDiffEqCore.get_fsalfirstlast(cache::BCOCBCache, u::Any) = (nothing, nothing)
 
-function StochasticDiffEq.alg_cache(::BCOCB,prob,u,ΔW,ΔZ,p,rate_prototype,noise_rate_prototype,jump_rate_prototype,uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits,uprev,f,t,dt,::Type{Val{true}})
+function StochasticDiffEq.alg_cache(::BCOCB,prob,u,ΔW,ΔZ,p,rate_prototype,noise_rate_prototype,jump_rate_prototype,uEltypeNoUnits,uBottomEltypeNoUnits,tTypeNoUnits,uprev,f,t,dt,::Type{Val{true}},verbose)
     tmp = zero(u)
     rtmp = zero(u.x[1])
     vtmp = zero(rtmp)
@@ -98,7 +98,7 @@ end
 
     vprev, rprev = integrator.uprev.x
     acceleration = integrator_cache.k
-    v, r, vtmp = OrdinaryDiffEq.alloc_symp_state(integrator)
+    v, r = integrator.u.x
 
     copy!(r, rprev)
 

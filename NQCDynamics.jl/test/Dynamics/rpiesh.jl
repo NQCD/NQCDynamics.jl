@@ -1,7 +1,7 @@
 using Test
 using NQCDynamics
 using NQCCalculators
-using OrdinaryDiffEq: Tsit5, MagnusMidpoint
+using OrdinaryDiffEq: Tsit5
 using Unitful, UnitfulAtomic
 import JSON
 

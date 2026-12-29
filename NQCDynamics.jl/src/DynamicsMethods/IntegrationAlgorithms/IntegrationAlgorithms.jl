@@ -13,6 +13,7 @@ using NQCDynamics.DynamicsMethods.SurfaceHoppingMethods
 using NQCDynamics.DynamicsMethods.EhrenfestMethods
 using NQCCalculators
 using OrdinaryDiffEqCore: OrdinaryDiffEqCore, get_fsalfirstlast, OrdinaryDiffEqAlgorithm
+using OrdinaryDiffEqSymplecticRK: OrdinaryDiffEqSymplecticRK, VelocityVerlet
 using StochasticDiffEq: StochasticDiffEq
 
 
@@ -59,7 +60,7 @@ struct BCOCB <: StochasticDiffEq.StochasticDiffEqAlgorithm end
 
     # Classical Integrators
 # AbstractSimulation{<:Classical} uses VelocityVerlet() - (see ClassicalMethods/classical.jl)
-DynamicsMethods.select_algorithm(::Simulation{<:DynamicsMethods.ClassicalMethods.Classical}) = OrdinaryDiffEq.VelocityVerlet()
+DynamicsMethods.select_algorithm(::Simulation{<:DynamicsMethods.ClassicalMethods.Classical}) = VelocityVerlet()
 # AbstractSimulation{<:Langevin} uses StochasticDiffEq.BAOAB(;gamma=sim.method.γ) - (see ClassicalMethods/langevin.jl)
 
     # Surface Hopping Integrators

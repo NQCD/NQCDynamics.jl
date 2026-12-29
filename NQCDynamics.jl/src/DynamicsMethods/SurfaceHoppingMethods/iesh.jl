@@ -392,7 +392,7 @@ function iesh_check_hop!(u, t, integrator)::Bool
     sim = integrator.p
     ishoppingdisabled(sim.method) && return false
     random = rand()
-    evaluate_hopping_probability!(sim, u, OrdinaryDiffEq.get_proposed_dt(integrator), random)
+    evaluate_hopping_probability!(sim, u, OrdinaryDiffEqCore.get_proposed_dt(integrator), random)
     set_new_state!(sim.method, select_new_state(sim, u, random))
     return sim.method.new_state != sim.method.state
 end
@@ -432,7 +432,7 @@ end
 
 function iesh_apply_decoherence_correction_edc!(integrator)
     sim = integrator.p
-    dt = OrdinaryDiffEq.get_proposed_dt(integrator)
+    dt = OrdinaryDiffEqCore.get_proposed_dt(integrator)
     eigen = NQCCalculators.get_eigen(sim.cache, DynamicsUtils.get_positions(integrator.u))
     Ekin = DynamicsUtils.classical_kinetic_energy(sim, integrator.u)
     ψ = DynamicsUtils.get_quantum_subsystem(integrator.u)
