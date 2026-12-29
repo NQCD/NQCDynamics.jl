@@ -134,7 +134,7 @@ end
     u2 = u1 + half*dt*du2
 
     # O
-    Λ = integrator.g(u2,p,t+dt*half) # friction tensor
+    Λ = integrator.f.g(u2,p,t+dt*half) # friction tensor
     # noise strength: σ = square root of (temperature / mass) for each atom
     σ = repeat(@. sqrt(get_temperature(p, t+dt*half) / p.atoms.masses);inner=ndofs(p))
     # eigen decomposition of Λ
@@ -172,7 +172,7 @@ end
 
     step_A!(utmp, u1, half*dt, dutmp)
 
-    integrator.g(gtmp,utmp,p,t+dt*half)
+    integrator.f.g(gtmp,utmp,p,t+dt*half)
     step_O!(integrator_cache, integrator)
 
     step_A!(u.x[2], utmp, half*dt, dutmp)

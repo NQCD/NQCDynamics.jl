@@ -35,8 +35,8 @@ function Selection(distribution, ::Any, trajectories)
     RandomSelection(distribution)
 end
 
-function (select::OrderedSelection)(prob, i, repeat)
-    j = select.indices[i]
+function (select::OrderedSelection)(prob, ctx)
+    j = select.indices[ctx.sim_id]
     u0 = sample_distribution(prob.p, select.distribution, j)
     DynamicsMethods.create_problem(u0, prob.tspan, prob.p)
 end
@@ -67,7 +67,7 @@ function sample_distribution(sim::AbstractSimulation, distribution::ProductDistr
     DynamicsMethods.DynamicsVariables(sim, copy(u.v), copy(u.r), distribution.electronic)
 end
 
-function (select::RandomSelection)(prob, i, repeat)
+function (select::RandomSelection)(prob, ctx)
     u0 = sample_distribution(prob.p, select.distribution)
     DynamicsMethods.create_problem(u0, prob.tspan, prob.p)
 end

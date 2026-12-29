@@ -41,13 +41,13 @@ struct EnsembleSaver{F<:Tuple}
     savetime::Bool
 end
 
-function (output::EnsembleSaver)(sol, i)
+function (output::EnsembleSaver)(sol, ctx)
     if output.savetime
         out = Dictionary{Symbol,Any}([:Time], [sol.t])
     else
         out = Dictionary{Symbol,Any}()
     end
-    return (evaluate_output_functions!(out, sol, i, output.functions...), false)
+    return (evaluate_output_functions!(out, sol, ctx.sim_id, output.functions...), false)
 end
 
 function evaluate_output_functions!(out::Dictionary, sol, i, f::F, fs...) where {F}
